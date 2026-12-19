@@ -1,9 +1,12 @@
 
 # 1. Use Python base image
-FROM python:3.11-slim
+FROM python:3.12-slim
 
 # 2. Set working directory inside container
 WORKDIR /app
+
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
 
 # 3. Copy requirements file
 COPY requirements.txt .
@@ -19,3 +22,4 @@ EXPOSE 5000
 
 # 7. Start the Python application
 CMD ["python", "app.py"]
+
